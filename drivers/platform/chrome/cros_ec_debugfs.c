@@ -375,7 +375,7 @@ static int cros_ec_create_console_log(struct cros_ec_debugfs *debug_info)
 
 	mutex_init(&debug_info->log_mutex);
 
-	debugfs_create_file("console_log", S_IFREG | 0444, debug_info->dir,
+	debugfs_create_file("console_log", S_IFREG | 0400, debug_info->dir,
 			    debug_info, &cros_ec_console_log_fops);
 
 	INIT_DELAYED_WORK(&debug_info->log_poll_work,
@@ -447,7 +447,7 @@ static int cros_ec_create_panicinfo(struct cros_ec_debugfs *debug_info)
 	debug_info->panicinfo_blob.data = data;
 	debug_info->panicinfo_blob.size = ret;
 
-	debugfs_create_blob("panicinfo", 0444, debug_info->dir,
+	debugfs_create_blob("panicinfo", 0400, debug_info->dir,
 			    &debug_info->panicinfo_blob);
 
 	return 0;
@@ -496,17 +496,17 @@ static int cros_ec_debugfs_probe(struct platform_device *pd)
 	if (ret)
 		goto remove_debugfs;
 
-	debugfs_create_file("pdinfo", 0444, debug_info->dir, debug_info,
+	debugfs_create_file("pdinfo", 0400, debug_info->dir, debug_info,
 			    &cros_ec_pdinfo_fops);
 
 	if (cros_ec_uptime_is_supported(ec->ec_dev))
-		debugfs_create_file("uptime", 0444, debug_info->dir, debug_info,
+		debugfs_create_file("uptime", 0400, debug_info->dir, debug_info,
 				    &cros_ec_uptime_fops);
 
-	debugfs_create_x32("last_resume_result", 0444, debug_info->dir,
+	debugfs_create_x32("last_resume_result", 0400, debug_info->dir,
 			   &ec->ec_dev->last_resume_result);
 
-	debugfs_create_u16("suspend_timeout_ms", 0664, debug_info->dir,
+	debugfs_create_u16("suspend_timeout_ms", 0600, debug_info->dir,
 			   &ec->ec_dev->suspend_timeout_ms);
 
 	debug_info->notifier_panic.notifier_call = cros_ec_debugfs_panic_event;
