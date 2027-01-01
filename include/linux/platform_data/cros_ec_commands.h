@@ -4400,7 +4400,7 @@ struct ec_params_host_sleep_event {
  * Use a default timeout value (CONFIG_SLEEP_TIMEOUT_MS) for detecting sleep
  * transition failures
  */
-#define EC_HOST_SLEEP_TIMEOUT_DEFAULT 0
+#define EC_HOST_SLEEP_TIMEOUT_DEFAULT EC_HOST_SLEEP_TIMEOUT_INFINITE
 
 /* Disable timeout detection for this sleep transition */
 #define EC_HOST_SLEEP_TIMEOUT_INFINITE 0xFFFF
