@@ -4396,15 +4396,15 @@ struct ec_params_host_sleep_event {
 	uint8_t sleep_event;
 } __ec_align1;
 
+/* Disable timeout detection for this sleep transition */
+#define EC_HOST_SLEEP_TIMEOUT_INFINITE 0xFFFF
+
 /*
  * Homestar's Chrome EC sleep transition watchdog can trigger an AP wake loop
  * during s2idle. Keep the timeout infinite by default, matching the former
  * init-time debugfs override without requiring debugfs on user builds.
  */
 #define EC_HOST_SLEEP_TIMEOUT_DEFAULT EC_HOST_SLEEP_TIMEOUT_INFINITE
-
-/* Disable timeout detection for this sleep transition */
-#define EC_HOST_SLEEP_TIMEOUT_INFINITE 0xFFFF
 
 struct ec_params_host_sleep_event_v1 {
 	/* The type of sleep being entered or exited. */
